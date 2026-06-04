@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Nuestra Historia! 👑❤️</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f0010 0%, #4d0026 50%, #0d001a 100%);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            margin: 0;
+            position: relative;
+            color: #fff;
+            padding: 60px 15px;
+        }
+
+        /* MARCO DE LUCES LED INTERMITENTES */
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            border: 6px solid transparent;
+            box-shadow: inset 0 0 30px #ff0077, 0 0 20px #ff0077;
+            animation: ledNeon 1s infinite alternate;
+            pointer-events: none; z-index: 100;
+        }
+        @keyframes ledNeon {
+            0% { box-shadow: inset 0 0 20px #ff0055, 0 0 20px #ff0055; filter: hue-rotate(0deg); }
+            50% { box-shadow: inset 0 0 40px #ff66cc, 0 0 30px #ff66cc; }
+            100% { box-shadow: inset 0 0 25px #9900ff, 0 0 25px #9900ff; filter: hue-rotate(60deg); }
+        }
+
+        /* MARCOS DE LUCES NEÓN PARA LAS FOTOS */
+        .regalo-foto {
+            width: 100%;
+            max-width: 100px;
+            border-radius: 20px;
+            border: 3px solid #ff66b2;
+            box-shadow: 0 0 25px rgba(255, 102, 178, 0.6);
+            margin: 25px auto;
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .regalo-foto:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px #ff0055, 0 0 15px #00f0ff;
+        }
+
+        /* PANTALLA INICIAL (POEMA) */
+        #intro-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 200; text-align: center; padding: 25px; transition: opacity 1.2s;
+            overflow-y: auto;
+        }
+        .princesa-title {
+            font-size: 2.5rem; color: #ff66b2; text-shadow: 0 0 15px #ff0055, 0 0 30px #ff66b2;
+            margin-bottom: 25px; animation: zoomIn 2s forwards;
+        }
+        
+        .poem-container {
+            max-width: 550px; font-style: italic; font-size: 1.15rem; line-height: 1.8;
+            color: #ffe6f2; text-shadow: 0 0 8px rgba(255, 102, 178, 0.7);
+            animation: fadeIn 3.5s 1.5s forwards; opacity: 0;
+            padding-bottom: 20px;
+        }
+        .poem-container p { margin-bottom: 12px; }
+
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.6); filter: blur(8px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CONTENIDO PRINCIPAL */
+        #main-content {
+            opacity: 0; transform: scale(0.95); transition: all 1.2s ease-out;
+            display: flex; flex-direction: column; align-items: center;
+            width: 100%; max-width: 620px; z-index: 10; text-align: center;
+            margin: auto;
+        }
+        .kitty-main { font-size: 40px; animation: float 2.5s infinite ease-in-out; margin-bottom: 10px; filter: drop-shadow(0 0 15px #ff66b2); }
+        .main-title { font-size: 2.5rem; text-shadow: 0 0 15px #ff0055, 0 0 25px #ff66b2; margin-bottom: 5px; }
+        .subtitle-years { color: #00f0ff; text-shadow: 0 0 12px #00f0ff; font-size: 1.3rem; font-weight: bold; margin-bottom: 25px; }
+        
+        /* CARTA */
+        .envelope {
+            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px); border: 2px solid #ff66b2;
+            box-shadow: 0 0 30px rgba(255, 102, 178, 0.4); padding: 35px 25px; border-radius: 24px; cursor: pointer; transition: all 0.4s ease; width: 100%; margin-bottom: 35px;
+            box-sizing: border-box;
+        }
+        .envelope:hover { box-shadow: 0 0 45px #ff66b2; transform: translateY(-4px); }
+        .letter-content { display: none; margin-top: 25px; border-top: 1px dashed rgba(255, 102, 178, 0.5); padding-top: 20px; line-height: 1.7; text-align: left; color: #fff0f5; font-size: 1.05rem;}
+        .letter-content p { margin-bottom: 15px; }
+        .signature { text-align: right; font-weight: bold; color: #ff66b2; text-shadow: 0 0 5px #ff0055; }
+
+        /* PASTEL */
+        .cake { width: 130px; height: 90px; background: #ffb3d9; border-radius: 18px 18px 0 0; position: relative; box-shadow: inset 0 10px 0 #ff80bf, 0 10px 25px rgba(0,0,0,0.5); cursor: pointer; margin-top: 10px;}
+        .cake::before { content: ''; position: absolute; width: 130px; height: 16px; background: #fff; top: 25px; left: 0; box-shadow: 0 25px 0 #fff; border-radius: 5px; }
+        .candle { width: 8px; height: 35px; background: linear-gradient(to bottom, #ff0055, #fff); position: absolute; top: -35px; left: 61px; border-radius: 4px; }
+        .flame { width: 14px; height: 22px; background: #ffaa00; border-radius: 50% 50% 20% 20%; position: absolute; top: -24px; left: -3px; box-shadow: 0 0 15px #ffaa00, 0 0 25px #ff5500; animation: flicker 0.1s infinite alternate; }
+
+        .flying-item { position: absolute; pointer-events: none; z-index: 5; animation: flyUp var(--d) linear forwards; }
+        @keyframes flyUp { 0% { transform: translateY(105vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <audio id="mi-cancion" src="/static/musica.mp3" loop></audio>
+
+    <div id="intro-animation">
+        <h1 class="princesa-title">Para mi princesa hermosa... 👑</h1>
+        <div class="poem-container">
+            <p>Bajo las luces que bailan en la inmensidad,</p>
+            <p>tu sonrisa es el faro de mi realidad.</p>
+            <p>Hoy el cielo festeja nuestra fecha ideal,</p>
+            <p>y mi alma contigo otra vez se promete igual.</p>
+            <br>
+            <p>Un año más de historias, de vuelo y de viento,</p>
+            <p>donde cada aventura pule este sentimiento.</p>
+            <p>Hemos visto tormentas, baches y desacuerdos,</p>
+            <p>pero el amor siempre vence, ganando recuerdos.</p>
+            <br>
+            <p>No hay ruta difícil si tú vas al lado,</p>
+            <p>en este motor que el destino ha marcado.</p>
+            <p>Gracias por ser mi luna, mi guía brillante,</p>
+            <p>caminemos unidos, siempre hacia adelante. ✨</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="kitty-main">✨🐱🎀✨</div>
+        <h1 class="main-title">¡Para la Dueña de mi Corazón! ❤️</h1>
+        <p class="subtitle-years">🎉 ¡Celebrando cada momento juntos! 🎉</p>
+
+        <img src="/static/1000006686.jpg" alt="Mi Princesa" class="regalo-foto">
+
+        <div class="envelope" onclick="openEnvelope(this)">
+            <div style="font-size: 40px; margin-bottom: 10px;">✉️💝🎈</div>
+            <p id="click-txt" style="color: #ffccd5; font-size: 0.95rem; font-weight: bold; letter-spacing: 1px;">HAZ CLIC AQUÍ PARA ABRIR TU SORPRESA</p>
+            
+            <div class="letter-content" id="letter-body">
+                <p>¡Hola, mi princesa hermosa!</p>
+                <p>Hoy es un día increíble porque celebramos nuestra historia, y se vuelve todavía más especial porque tengo la dicha de compartir este camino a tu lado.</p>
+                <p>Sé muy bien que a lo largo del tiempo hemos tenido nuestros desacuerdos, discusiones y momentos difíciles. Pero lo que más valoro de nosotros es que nunca nos rendimos; siempre encontramos la manera de platicar las cosas, solucionar cualquier bache y salir de ahí más unidos y fuertes que antes.</p>
+                
+                <img src="/static/1000006692.jpg" alt="Nuestro Camino" class="regalo-foto">
+
+                <p>No hay nada en el mundo que cambie por esos momentos en los que nos subimos al Virtus, ponemos nuestra música favorita, salimos a dar el rol y nos olvidamos por completo del resto de las personas. Esos paseos contigo manejando por ahí son, sin duda, mis instantes favoritos de la vida.</p>
+                <p>Anhelo seguir sumando momentos y festejar a tu lado muchísimo tiempo más.</p>
+                <p>Gracias por tu paciencia, por cada una de tus risas y por ser mi compañera incondicional. ¡Yo siempre estaré aquí para cuidarte, apoyarte y amarte!</p>
+                <p class="signature">Te amo con todo mi corazón hoy y siempre. ❤️</p>
+            </div>
+        </div>
+
+        <img src="/static/1000008553.jpg" alt="Juntos" class="regalo-foto">
+
+        <div class="cake-container" style="display: flex; flex-direction: column; align-items: center; padding-bottom: 40px;">
+            <p style="color: #ffccd5; font-size: 0.95rem; margin-bottom: 12px; font-weight: bold;" id="cake-txt">✨ ¡Dale un clic al pastel para apagar la vela y pedir tu deseo! ✨</p>
+            <div class="cake" onclick="extinguishCandle()">
+                <div class="candle"><div class="flame" id="candle-flame"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       window.addEventListener('DOMContentLoaded', () => {
+    setInterval(spawnVFX, 220); // Mantiene los corazones flotando
+    
+    setTimeout(() => {
+        const intro = document.getElementById("intro-animation");
+        const main = document.getElementById("main-content");
+        const audio = document.getElementById("mi-cancion"); // <--- Revisa que diga "mi-cancion"
+        
+        intro.style.opacity = "0";
+        
+        // Ejecuta la música justo cuando se desvanece el poema
+        audio.play().catch(error => console.log("El navegador bloqueó el audio:", error));
+
+        setTimeout(() => {
+            intro.style.display = "none";
+            main.style.opacity = "1";
+            main.style.transform = "scale(1)";
+        }, 1100);
+    }, 24000); /* <--- CAMBIA ESTE NUMERO A 16000 (Son 24 segundos) */
+});
+
+        function openEnvelope(element) {
+            document.getElementById("letter-body").style.display = "block";
+            document.getElementById("click-txt").innerHTML = "NUESTRO CAMINO CONTINÚA... 🚗💨💕";
+        }
+
+        function extinguishCandle() {
+            const flame = document.getElementById("candle-flame");
+            if (flame.style.display !== "none") {
+                flame.style.display = "none";
+                document.getElementById("cake-txt").innerHTML = "¡Deseo guardado en el corazón! Te amo muchísimo, mi reina. 💖👑";
+                for (let i = 0; i < 65; i++) { spawnVFX(true); }
+            }
+        }
+
+        function spawnVFX(isExplosion = false) {
+            const item = document.createElement('div');
+            item.classList.add('flying-item');
+            item.innerHTML = ['❤️', '🎀', '✨', '💕', '🐱', '🎈', '🌸'][Math.floor(Math.random() * 7)];
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            if (isExplosion) {
+                item.style.top = '65vh';
+                item.style.left = (Math.random() * 60 + 20) + 'vw';
+            } else {
+                item.style.bottom = '-50px';
+            }
+            
+            const size = Math.random() * 22 + 16;
+            item.style.fontSize = size + 'px';
+            const duration = isExplosion ? (Math.random() * 2 + 1.2) : (Math.random() * 3 + 4);
+            item.style.setProperty('--d', duration + 's');
+            
+            if(Math.random() > 0.4) {
+                item.style.textShadow = "0 0 12px #ff66b2, 0 0 25px #ff0055, 0 0 10px #00f0ff";
+            }
+            document.body.appendChild(item);
+            setTimeout(() => { item.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
